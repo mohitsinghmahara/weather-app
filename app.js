@@ -85,6 +85,7 @@ showCountryName = (city) => {
 
 locationBtn.addEventListener('click', async (event) => {   
     try {
+        loader.classList.add('visible');
         const pr = await getLocationCoordinate();
         console.log('fetched location');
 
@@ -92,22 +93,20 @@ locationBtn.addEventListener('click', async (event) => {
         longitude = pr.coords.longitude;
 
         const ok = await fetchWeather(
-            `${apiUrl}/current.json?key=${apiKey}&q=${encodeURIComponent(city)}`,
-            `${apiUrl}/history.json?key=${apiKey}&q=${encodeURIComponent(city)}&date=${todayDate()}`
+            `${apiUrl}/current.json?key=${apiKey}&q=${latitude},${longitude}`,
+            `${apiUrl}/history.json?key=${apiKey}&q=${latitude},${longitude}&date=${todayDate()}`
         )
 
         if (!ok) throw new Error('Weather fetch failed');
 
         currentUpdate(weatherData);
         historyUpdate(pastData);
-        showCountryName(city);
-        localStorage.setItem('city', city);
+        document.querySelector('main').classList.remove('hide');
 
     } catch (error) {
         console.log('Unable to fetch weather or access your location.');
     } finally {
         loader.classList.remove('visible');
-        document.querySelector('main').classList.remove('hide');
     }
 });
 
@@ -137,7 +136,7 @@ async function getLocationCoordinate(){
                 reject(error.message);
             },
 
-            {enableHighAccuracy: true, timeout: 10000, maximumAge: 0}
+            {enableHighAccuracy: true, timeout: 9000, maximumAge: 0}
         );
     });
 }

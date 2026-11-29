@@ -86,7 +86,8 @@ input {
 
 .main-container {
     max-width: 500px;
-    width: 100%;
+    width: 100%;    
+    min-height: 700px;
     background: linear-gradient(
         145deg,
         #1A3E59,
@@ -349,11 +350,11 @@ input {
    Loader
 ================================ */
 .loader {
-    width: 9rem;
-    height: 9rem;
+    width: 5rem;
+    height: 5rem;
     background-color: #25435a;
-    border: 10px solid white;
-    border-top: 10px solid #ffab10;
+    border: 5px solid white;
+    border-top: 5px solid #ffab10;
     border-right: 10px solid linear-gradient(to bottom, #ffab10); 
     border-radius: 50%;
     animation: spin 1s linear infinite;
@@ -379,7 +380,7 @@ input {
     top: 50%;
     right: 50%;
     width: 90%;
-    height: 50%;
+    height: 40%;
     transform: translate(50%, -50%);
     background-color: #244a67d2;
 }
