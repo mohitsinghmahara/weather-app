@@ -56,7 +56,8 @@ weather-app/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/mohitsinghmehra1/weather-app.git
+git clone https://github.com/mohitsinghmahara/weather-app.git
+
 cd weather-app
 ```
 
